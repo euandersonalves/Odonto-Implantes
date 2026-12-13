@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1f2d3f">
+    <title>Odonto Implantes</title>
+
+    <link rel="icon" type="image/png" href="odont_implantes-icone.png">
+
+    <!-- Fonte "Outfit" (vem do Google Fonts, precisa de internet) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- Arquivo com a aparência do site (cores, tamanhos, espaços) -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<!--
+=====================================================================
+ INDEX.HTML  -  Site da Odonto Implantes
+=====================================================================
+
+ OS 3 ARQUIVOS DO SITE
+   index.html .... o que existe na página (textos, fotos, botões)  <- você está aqui
+   estilo.css .... como cada coisa fica (cores, tamanhos, posição)
+   script.js ..... o que se mexe (dente 3D, slide, perguntas que abrem)
+
+ AS IMAGENS precisam ficar na MESMA PASTA destes 3 arquivos.
+
+ COMO ESTÁ ORGANIZADO
+   Cada pedaço do site é uma SEÇÃO, e cada seção começa com um
+   comentário grande assim:  ===== SEÇÃO: NOME =====
+   As seções aparecem aqui na mesma ordem em que aparecem no site.
+
+ WHATSAPP (número e mensagens automáticas)
+   O número e os textos das mensagens ficam no script.js, na PARTE 12.
+   Cada botão do site tem um data-mensagem="..." com o que ele escreve
+   sozinho na conversa (o script.js coloca "Bom dia/Boa tarde/Boa noite"
+   na frente, de acordo com a hora). Para trocar o NÚMERO, mude no
+   script.js (NUMERO_WHATSAPP) e também use Ctrl+H aqui no HTML para trocar
+   5547996236944 (os links do HTML guardam o número só como reserva).
+
+ COMO ADICIONAR UMA NOVA SEÇÃO (passo a passo)
+   1. Copie uma seção parecida (por exemplo a de SERVIÇOS) e cole logo
+      depois da seção onde você quer que a nova apareça.
+   2. Troque o nome das classes. Exemplo: "servicos" vira "convenios".
+   3. Abra o estilo.css, copie o CSS da seção que você copiou, cole no
+      fim da parte 13 e troque os nomes iguais ao do passo 2.
+   4. Se quiser que ela apareça com animação ao rolar, abra o script.js,
+      procure "blocosAnimados" (parte 10) e adicione uma linha para ela.
+
+ COMO ADICIONAR UMA NOVA PÁGINA
+   1. Copie o index.html e salve com outro nome (exemplo: sobre.html).
+   2. Apague as seções que não quer e deixe só as que combinam com a página.
+   3. Mantenha as linhas do <link rel="stylesheet"> e do <script src="script.js">.
+   4. Crie um botão/link apontando para ela:  <a href="sobre.html">Sobre</a>
+   Atenção: o script.js procura elementos pelo "id". Se uma página não tiver
+   alguma seção (por exemplo, não tiver o mapa), o script.js dá erro naquela
+   parte. Nesse caso, é melhor deixar a seção na página ou me pedir para
+   separar o script.js por página.
+=====================================================================
+-->
+
+<body id="topo">
+
+
+<!-- =====================================================================
+     SEÇÃO: TOPO
+     O que é: barra azul fixa no alto da tela, só com a logo no centro.
+     Dentro dela tem a "barra de progresso" dourada (mostra quanto da
+     página você já leu; quem mexe nela é o script.js, parte 1).
+     ===================================================================== -->
+<div class="topo">
+    <a class="topo-link" href="#topo">
+        <img class="topo-logo" src="logo_odonto-1024x258.png" alt="Odonto Implantes">
+    </a>
+
+    <div class="barra-progresso">
+        <div class="barra-progresso-preenchimento"></div>
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: INÍCIO
+     O que é: primeira coisa que a pessoa vê. Texto de boas-vindas e botão
+     de um lado, foto da equipe do outro.
+     Onde mudar a foto: troque o nome do arquivo no <img>.
+     ===================================================================== -->
+<div class="secao inicio" id="inicio">
+    <div class="inicio-conteudo">
+
+        <!-- Coluna da esquerda: textos e botão -->
+        <div class="inicio-texto">
+            <div class="inicio-bemvindo">Bem-vindo!</div>
+            <div class="inicio-titulo">Somos especialistas em recuperar o seu sorriso!</div>
+            <!-- WhatsApp: a mensagem que abre pré-escrita fica em data-mensagem (veja script.js, parte 12) -->
+            <a class="botao" href="https://wa.me/5547996236944" data-mensagem="gostaria de agendar uma avaliação gratuita.">Avaliação gratuita</a>
+        </div>
+
+        <!-- Coluna da direita: foto da equipe -->
+        <div class="inicio-foto">
+            <img src="foto-equipe03-1024x703.png" alt="Equipe da Odonto Implantes">
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: IMPLANTE TOTAL
+     O que é: fundo azul com o texto "Implante total em 72h!" e o dente 3D.
+     O dente gira quando a pessoa arrasta o dedo/mouse em cima dele
+     (o script.js, parte 2, cuida disso).
+     ===================================================================== -->
+<div class="secao implante" id="implante">
+    <div class="implante-conteudo">
+
+        <!-- Coluna da esquerda: textos e botão do WhatsApp -->
+        <div class="implante-texto">
+            <div class="implante-subtitulo">Implante total</div>
+            <div class="implante-titulo">em <span class="destaque-dourado">72h!</span></div>
+            <!-- WhatsApp: mensagem pré-escrita em data-mensagem (script.js, parte 12) -->
+            <a class="botao-whatsapp" href="https://wa.me/5547996236944" data-mensagem="tenho interesse em implante total em 72h. Podem me explicar como funciona?">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+                Entrar em contato
+            </a>
+        </div>
+
+        <!-- Coluna da direita: o dente 3D (o id "dente-area" é usado pelo script.js) -->
+        <div class="dente-area" id="dente-area">
+            <img class="dente-imagem" src="protese-dentaria-1024x861.png" alt="Prótese dentária sobre implantes" draggable="false">
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: SERVIÇOS
+     O que é: cartões azuis com ícone e nome de cada serviço da clínica.
+     Para adicionar um serviço: copie um bloco <div class="servico-card">
+     inteiro, cole no final da lista e troque o ícone e o nome.
+     Ao tocar num cartão, abre o WhatsApp com uma mensagem sobre aquele
+     serviço. O texto da mensagem fica em data-mensagem (script.js, parte 12).
+     Se NÃO quiser isso num cartão, apague o data-mensagem dele.
+     ===================================================================== -->
+<div class="secao servicos" id="servicos">
+    <div class="titulo-secao">Conheça nossos serviços</div>
+
+    <div class="servicos-lista">
+
+        <div class="servico-card">
+            <img src="medico.png" alt="" width="42" height="42">
+            <div>Clínica Geral</div>
+        </div>
+
+        <div class="servico-card">
+            <img src="cuidado-dental.png" alt="" width="42" height="42">
+            <div>Estética Dental</div>
+        </div>
+
+        <!-- Este ícone é um desenho feito no próprio código (SVG), porque ainda não temos a imagem -->
+        <div class="servico-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 20c0-9 4-14 9-14s9 5 9 14-4 15-9 15-9-6-9-15z"/><path d="M8 45c2-6 9-9 16-9s14 3 16 9"/><path d="M13 16c3-5 19-5 22 0"/><circle cx="20" cy="20" r=".8"/><circle cx="28" cy="20" r=".8"/><path d="M21 28c2 2 4 2 6 0"/></svg>
+            <div>Harmonização Facial</div>
+        </div>
+
+        <div class="servico-card">
+            <img src="dente-de-siso.png" alt="" width="42" height="42">
+            <div>Periodontia</div>
+        </div>
+
+        <div class="servico-card">
+            <img src="cuidado-dental2.png" alt="" width="42" height="42">
+            <div>Endodontia</div>
+        </div>
+
+        <div class="servico-card">
+            <img src="coroa.png" alt="" width="42" height="42">
+            <div>Implantodontia</div>
+        </div>
+
+        <div class="servico-card">
+            <img src="implantar.png" alt="" width="42" height="42">
+            <div>Prótese Dentária</div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: RESULTADOS (ANTES E DEPOIS)
+     O que é: 3 miniaturas. Cada uma mostra metade "antes" e metade
+     "depois". Arrastar mexe o traço; tocar abre a janela ampliada
+     (que está mais abaixo, na seção AMPLIAÇÃO).
+
+     Para adicionar um resultado: copie um bloco <button class="resultado-miniatura">
+     inteiro e troque os nomes das fotos (data-antes, data-depois e os 2 <img>).
+     ===================================================================== -->
+<div class="secao resultados" id="resultados">
+    <div class="titulo-secao">Entregamos os melhores resultados!</div>
+    <div class="resultados-dica">Arraste o traço para comparar ou toque na foto para ampliar</div>
+
+    <div class="resultados-lista">
+
+        <!-- Resultado 1 -->
+        <button class="resultado-miniatura" type="button" data-antes="antes-1.jpg" data-depois="depois-1.jpg" aria-label="Ampliar antes e depois do paciente 1">
+            <img src="depois-1.jpg" alt="" loading="lazy">
+            <img class="foto-antes" src="antes-1.jpg" alt="" loading="lazy">
+            <span class="resultado-bolinha"></span>
+        </button>
+
+        <!-- Resultado 2 -->
+        <button class="resultado-miniatura" type="button" data-antes="antes-2.jpg" data-depois="depois-2.jpg" aria-label="Ampliar antes e depois do paciente 2">
+            <img src="depois-2.jpg" alt="" loading="lazy">
+            <img class="foto-antes" src="antes-2.jpg" alt="" loading="lazy">
+            <span class="resultado-bolinha"></span>
+        </button>
+
+        <!-- Resultado 3 -->
+        <button class="resultado-miniatura" type="button" data-antes="antes-3.jpg" data-depois="depois-3.jpg" aria-label="Ampliar antes e depois do paciente 3">
+            <img src="depois-3.jpg" alt="" loading="lazy">
+            <img class="foto-antes" src="antes-3.jpg" alt="" loading="lazy">
+            <span class="resultado-bolinha"></span>
+        </button>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: AMPLIAÇÃO (janela do antes e depois)
+     O que é: janela escura que abre por cima do site quando a pessoa toca
+     numa miniatura. Fica escondida até o script.js (parte 3) abrir.
+     As fotos (src) são preenchidas pelo script.js na hora que abre.
+     ===================================================================== -->
+<div class="ampliacao" id="ampliacao">
+    <button class="ampliacao-fechar" id="ampliacao-fechar" type="button" aria-label="Fechar">&times;</button>
+
+    <div class="ampliacao-caixa">
+        <!-- O comparador: foto "depois" embaixo, foto "antes" em cima e o traço no meio -->
+        <div class="comparador" id="comparador" tabindex="0" aria-label="Arraste para comparar antes e depois">
+            <img id="foto-depois-grande" src="" alt="Depois">
+            <img class="foto-antes" id="foto-antes-grande" src="" alt="Antes">
+            <div class="comparador-linha"></div>
+            <div class="comparador-seta">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5V7zM16 7v10l5-5-5-5z"/></svg>
+            </div>
+            <div class="comparador-etiqueta etiqueta-esquerda">ANTES</div>
+            <div class="comparador-etiqueta etiqueta-direita">DEPOIS</div>
+        </div>
+        <div class="ampliacao-ajuda">Arraste o traço para ver o antes e depois</div>
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: DIFERENCIAIS (por que escolher a Odonto Implantes)
+     O que é: fundo dourado, foto do dentista de um lado e a lista de
+     diferenciais do outro, com os números "+20" e "+1.000" embaixo.
+     Os números sobem de 0 até o valor de "data-numero" (script.js, parte 4).
+     ===================================================================== -->
+<div class="secao diferenciais" id="diferenciais">
+    <div class="titulo-secao">Por que escolher a Odonto Implantes?</div>
+
+    <div class="diferenciais-conteudo">
+
+        <!-- Coluna da esquerda: foto -->
+        <div class="diferenciais-foto">
+            <img src="DSC01755.png" alt="Dentista segurando uma prótese dentária" loading="lazy">
+        </div>
+
+        <!-- Coluna da direita: lista + números -->
+        <div class="diferenciais-texto">
+
+            <div class="diferenciais-lista">
+
+                <div class="diferencial-item">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6H8v36h12"/><path d="M26 6l6 6h-6z"/><path d="M13 15h9M13 21h9M13 27h7"/><path d="M28 28l8-8 5 5-8 8z"/><path d="M33 17l8 8M24 40a9 9 0 0 0 16-4M22 44h22"/></svg>
+                    <div class="diferencial-texto"><span class="destaque-azul">Laboratório próprio</span></div>
+                </div>
+
+                <div class="diferencial-item">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="10.0,4.0 11.3,7.2 14.8,7.5 12.1,9.7 12.9,13.0 10.0,11.2 7.1,13.0 7.9,9.7 5.2,7.5 8.7,7.2"/><polygon points="24.0,0.0 25.3,3.2 28.8,3.5 26.1,5.7 26.9,9.0 24.0,7.2 21.1,9.0 21.9,5.7 19.2,3.5 22.7,3.2"/><polygon points="38.0,4.0 39.3,7.2 42.8,7.5 40.1,9.7 40.9,13.0 38.0,11.2 35.1,13.0 35.9,9.7 33.2,7.5 36.7,7.2"/><circle cx="11" cy="26" r="5"/><circle cx="24" cy="23" r="6"/><circle cx="37" cy="26" r="5"/><path d="M3 44c0-7 4-11 8-11s8 4 8 11M15 44c0-8 4-13 9-13s9 5 9 13M29 44c0-7 4-11 8-11s8 4 8 11M2 44h44"/></svg>
+                    <div class="diferencial-texto">Equipe qualificada para melhor te atender</div>
+                </div>
+
+                <div class="diferencial-item">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="9"/><path d="M19 19l4 4 7-8"/><path d="M15 30l-4 14 7-4 4 6 3-8M33 30l4 14-7-4-4 6-3-8"/></svg>
+                    <div class="diferencial-texto">Exclusividade e qualidade na entrega das próteses dentárias!</div>
+                </div>
+
+                <div class="diferencial-item">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 9v15H12"/><text x="25" y="42" font-size="15" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">72</text></svg>
+                    <div class="diferencial-texto">Carga Imediata em 72h!</div>
+                </div>
+
+                <div class="diferencial-item">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h26v18H18z"/><circle cx="31" cy="15" r="4"/><path d="M4 22h22v12H4zM4 27h22"/><path d="M6 44l8-4h10l9-4"/><circle cx="38" cy="33" r="5"/><path d="M38 30v6"/></svg>
+                    <div class="diferencial-texto">Condições de Pagamentos em <span class="destaque-azul">até 48x</span></div>
+                </div>
+
+            </div>
+
+            <!-- Os dois números. O que está escrito dentro (+20) só aparece se o JavaScript falhar. -->
+            <div class="numeros">
+                <div>
+                    <div class="numero-valor" data-numero="20">+20</div>
+                    <div class="numero-legenda">anos de experiência</div>
+                </div>
+                <div>
+                    <div class="numero-valor" data-numero="1000">+1.000</div>
+                    <div class="numero-legenda">pacientes atendidos</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: DEPOIMENTOS
+     O que é: cartões com a avaliação de pacientes. Aparece um por vez
+     e troca sozinho a cada 5 segundos (script.js, parte 5).
+     Embaixo ficam as fotinhos redondas: tocar em uma mostra aquele depoimento.
+
+     Para adicionar um depoimento você precisa fazer DUAS coisas:
+       1. copiar um bloco <div class="depoimento-slide"> e trocar foto, nome, data e texto;
+       2. copiar um <button class="perfil-botao"> da lista de fotinhos.
+     ===================================================================== -->
+<div class="secao depoimentos" id="depoimentos">
+    <div class="titulo-secao">O que nossos pacientes dizem</div>
+
+    <div class="depoimentos-area">
+
+        <!-- A faixa com todos os cartões (só um aparece por vez) -->
+        <div class="depoimentos-faixa" id="depoimentos-faixa" tabindex="0" aria-label="Depoimentos de pacientes">
+
+            <!-- Depoimento 1 -->
+            <div class="depoimento-slide">
+                <div class="depoimento-cartao">
+                    <svg class="depoimento-aspas" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5.500C4 8.500 6.500 6 10 5.500v2.800C8.200 8.800 7.300 10 7.300 11.500H10V18zM14 18v-5.500c0-4 2.500-6.500 6-7v2.800c-1.800.5-2.700 1.700-2.700 3.200H20V18z"/></svg>
+                    <div class="depoimento-texto">Ótimo atendimento, preço justo e um excelente trabalho.</div>
+                    <div class="depoimento-autor">
+                        <img class="depoimento-foto" src="cliente-thais.png" alt="" width="48" height="48">
+                        <div>
+                            <div class="depoimento-nome">Thais Aruquia</div>
+                            <div class="depoimento-data">06/05/2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 2 -->
+            <div class="depoimento-slide">
+                <div class="depoimento-cartao">
+                    <svg class="depoimento-aspas" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5.500C4 8.500 6.500 6 10 5.500v2.800C8.200 8.800 7.300 10 7.300 11.500H10V18zM14 18v-5.500c0-4 2.500-6.500 6-7v2.800c-1.800.5-2.700 1.700-2.700 3.200H20V18z"/></svg>
+                    <div class="depoimento-texto">Muito bom atendimento!</div>
+                    <div class="depoimento-autor">
+                        <img class="depoimento-foto" src="cliente-2.png" alt="" width="48" height="48">
+                        <div>
+                            <div class="depoimento-nome">Thiago Felipe De Macedo</div>
+                            <div class="depoimento-data">10/03/2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 3 -->
+            <div class="depoimento-slide">
+                <div class="depoimento-cartao">
+                    <svg class="depoimento-aspas" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5.500C4 8.500 6.500 6 10 5.500v2.800C8.200 8.800 7.300 10 7.300 11.500H10V18zM14 18v-5.500c0-4 2.500-6.500 6-7v2.800c-1.800.5-2.700 1.700-2.700 3.200H20V18z"/></svg>
+                    <div class="depoimento-texto">Atendimento impecável desde a recepção até o consultório! A equipe é super atenciosa, os profissionais são competentes, explicam tudo com clareza e nos deixam muito à vontade. Ambiente limpo, moderno e acolhedor. Me senti segura durante todo o tratamento e extremamente…</div>
+                    <div class="depoimento-autor">
+                        <img class="depoimento-foto" src="cliente-3.png" alt="" width="48" height="48">
+                        <div>
+                            <div class="depoimento-nome">Paula Rondi</div>
+                            <div class="depoimento-data">16/06/2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- As fotinhos redondas (a ordem tem que ser a mesma dos cartões acima).
+             A classe "ativo" marca qual está aparecendo (o script.js troca sozinho). -->
+        <div class="depoimentos-perfis">
+            <button class="perfil-botao ativo" type="button" aria-label="Ver depoimento de Thais Aruquia">
+                <img src="cliente-thais.png" alt="" width="44" height="44">
+            </button>
+            <button class="perfil-botao" type="button" aria-label="Ver depoimento de Thiago Felipe De Macedo">
+                <img src="cliente-2.png" alt="" width="44" height="44">
+            </button>
+            <button class="perfil-botao" type="button" aria-label="Ver depoimento de Paula Rondi">
+                <img src="cliente-3.png" alt="" width="44" height="44">
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: RESPONSÁVEL TÉCNICA
+     O que é: fundo dourado com a foto da Marinara de um lado e a história
+     dela do outro. A caixa de texto tem a mesma altura da foto; o que
+     não couber rola por dentro (script.js, parte 6).
+     Para mudar o texto: edite os parágrafos "responsavel-paragrafo".
+     ===================================================================== -->
+<div class="secao responsavel" id="responsavel-tecnica">
+
+    <div class="responsavel-cabecalho">
+        <div class="responsavel-titulo">Responsável Técnica</div>
+        <div class="responsavel-nome">Marinara Bernardi</div>
+    </div>
+
+    <div class="responsavel-conteudo">
+
+        <!-- Coluna da esquerda: foto -->
+        <div class="responsavel-foto">
+            <img id="foto-responsavel" src="responsaveltecnicamarinara.png" alt="Marinara Bernardi, responsável técnica">
+        </div>
+
+        <!-- Coluna da direita: texto com rolagem + barrinha -->
+        <div class="responsavel-texto-area" id="area-texto-responsavel">
+            <div class="responsavel-caixa">
+
+                <div class="responsavel-texto" id="texto-responsavel" tabindex="0" aria-label="Texto sobre a responsável técnica">
+                    <div class="responsavel-paragrafo">Meu nome é Marinara Bernardi, tenho 31 anos e desde muito cedo descobri a minha vocação: ser dentista. Cresci em São Miguel do Oeste – SC, onde vivi até os 18 anos, e desde a infância me inspirei no exemplo do meu dentista, um profissional admirável, querido e atencioso, que despertou em mim o desejo de seguir essa mesma jornada.</div>
+                    <div class="responsavel-paragrafo">Após o ensino médio, me dediquei ao cursinho preparatório com um único objetivo: conquistar minha vaga no curso de Odontologia. Em 2013, realizei esse sonho ao ingressar na Universidade da Região de Joinville – UNIVILLE, onde me formei em 2017. Durante a graduação, nasceu a paixão pela área de Prótese Dentária, que me levou, já em 2018, a iniciar minha Especialização em Prótese Dentária.</div>
+                    <div class="responsavel-paragrafo">Desde então, tenho dedicado minha carreira à Reabilitação Oral e Estética, com foco em Coroas e Facetas em Cerâmica, Protocolos e tratamentos que devolvem não apenas sorrisos, mas também autoestima, função e qualidade de vida. Meu maior propósito é proporcionar momentos transformadores: ver um paciente se olhar no espelho, reconhecer sua própria essência e voltar a sorrir com confiança.</div>
+                    <div class="responsavel-paragrafo">Acredito que a Odontologia vai muito além da técnica. Por isso, busco entregar um atendimento que une excelência clínica, acolhimento, empatia e humanização. Meu compromisso é oferecer um trabalho diferenciado, sempre com atenção aos detalhes e respeito à individualidade de cada paciente.</div>
+                    <div class="responsavel-paragrafo">Fora da clínica, minha vida é guiada pelos laços mais importantes: gosto de estar próxima da minha família e dos meus amigos, reunir-me com quem amo, compartilhar momentos especiais, sair para jantar, ir ao cinema e cuidar da minha saúde — inclusive criando o hábito da academia (risos). Valorizo pessoas verdadeiras, sinceras e que cultivam relações de olhar nos olhos, porque acredito que isso também é parte do que nos faz humanos.</div>
+                    <div class="responsavel-paragrafo">Mais do que dentes perfeitos, acredito que a Odontologia é sobre histórias, confiança e sorrisos que transformam vidas. Esse é o caminho que escolhi trilhar — e é nele que coloco todo o meu coração.</div>
+                </div>
+
+                <!-- Barrinha que mostra em que parte do texto você está -->
+                <div class="responsavel-barra">
+                    <div class="responsavel-barra-marcador" id="marcador-responsavel"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: LOCALIZAÇÃO
+     O que é: título, endereço e botão de um lado; mapa do Google do outro.
+     Se o endereço mudar: troque o texto aqui e também o endereço dentro
+     dos links do Google Maps (procure por "Alexandre" neste arquivo).
+     O mapa começa "travado" e destrava ao tocar nele (script.js, parte 7).
+     ===================================================================== -->
+<div class="secao localizacao" id="localizacao">
+    <div class="localizacao-conteudo">
+
+        <!-- Coluna da esquerda: textos -->
+        <div class="localizacao-texto">
+            <div class="localizacao-titulo">Estamos pertinho de você, venha nos visitar!</div>
+
+            <!-- As quebras de linha (<br>) com classe "quebra-celular" só funcionam no celular.
+                 A vírgula com classe "virgula-pc" só aparece no computador. -->
+            <div class="localizacao-endereco">
+                <a href="https://www.google.com/maps/search/?api=1&query=Odonto%20Implantes%2C%20R.%20Alexandre%20Schlemm%2C%20555%20-%20Anita%20Garibaldi%2C%20Joinville%20-%20SC%2C%2089202-181" target="_blank" rel="noopener">R. Alexandre<br class="quebra-celular"> Schlemm, 555<br>Anita Garibaldi<span class="virgula-pc">,</span><br class="quebra-celular"> Joinville – SC<br>89202-181</a>
+            </div>
+
+            <!-- WhatsApp: mensagem pré-escrita em data-mensagem (script.js, parte 12) -->
+            <a class="botao" href="https://wa.me/5547996236944" data-mensagem="gostaria de agendar uma visita à clínica para uma avaliação gratuita.">Avaliação gratuita</a>
+        </div>
+
+        <!-- Coluna da direita: mapa -->
+        <div class="mapa" id="mapa">
+            <iframe title="Mapa: Odonto Implantes, Joinville" src="https://www.google.com/maps?q=Odonto%20Implantes%2C%20R.%20Alexandre%20Schlemm%2C%20555%20-%20Anita%20Garibaldi%2C%20Joinville%20-%20SC%2C%2089202-181&hl=pt-BR&z=16&output=embed" allowfullscreen></iframe>
+            <a class="mapa-abrir" href="https://www.google.com/maps/search/?api=1&query=Odonto%20Implantes%2C%20R.%20Alexandre%20Schlemm%2C%20555%20-%20Anita%20Garibaldi%2C%20Joinville%20-%20SC%2C%2089202-181" target="_blank" rel="noopener">Abrir no Maps</a>
+            <div class="mapa-aviso">Toque para mover</div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: PERGUNTAS FREQUENTES (FAQ)
+     O que é: lista de perguntas que abrem a resposta ao clicar, com uma
+     foto do lado. Todas começam fechadas (script.js, parte 8).
+     Para adicionar uma pergunta: copie um bloco <div class="pergunta-item">
+     inteiro e troque a pergunta e a resposta.
+     ===================================================================== -->
+<div class="secao perguntas" id="perguntas">
+    <div class="titulo-secao">FAQ</div>
+
+    <div class="perguntas-conteudo">
+
+        <!-- Coluna da esquerda: as perguntas -->
+        <div class="perguntas-lista" id="lista-perguntas">
+
+            <!-- Pergunta 1 -->
+            <div class="pergunta-item">
+                <button class="pergunta-titulo" type="button">A avaliação é cobrada?</button>
+                <div class="pergunta-resposta">
+                    <div class="pergunta-resposta-texto" tabindex="0">A avaliação não possui custo.</div>
+                    <div class="pergunta-barra"><div class="pergunta-barra-marcador"></div></div>
+                </div>
+            </div>
+
+            <!-- Pergunta 2 -->
+            <div class="pergunta-item">
+                <button class="pergunta-titulo" type="button">Por que não passam valores pelos canais virtuais?</button>
+                <div class="pergunta-resposta">
+                    <div class="pergunta-resposta-texto" tabindex="0">Além de ser contra o código de ética da CRO (Conselho Regional de Odontologia). Cada paciente é avaliado de forma individual e para realizarmos um planejamento e diagnóstico correto, é necessário exames clínicos presenciais e tomografia ou panorâmica caso necessário.</div>
+                    <div class="pergunta-barra"><div class="pergunta-barra-marcador"></div></div>
+                </div>
+            </div>
+
+            <!-- Pergunta 3 -->
+            <div class="pergunta-item">
+                <button class="pergunta-titulo" type="button">A cirurgia de implante dói?</button>
+                <div class="pergunta-resposta">
+                    <div class="pergunta-resposta-texto" tabindex="0">Não, pois aqui na clínica todas as cirurgias são realizadas sob anestesia local e contamos com um protocolo medicamentoso que diminui a dor pós operatória também.</div>
+                    <div class="pergunta-barra"><div class="pergunta-barra-marcador"></div></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Coluna da direita: foto (tem sempre a mesma altura da lista) -->
+        <div class="perguntas-foto">
+            <img src="faq-foto.jpg" alt="Prótese dentária segurada por uma mão enluvada" loading="lazy">
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================================
+     SEÇÃO: RODAPÉ
+     O que é: final da página, fundo azul com a logo, uma setinha pequena
+     que volta ao topo e a frase de direitos autorais.
+     ===================================================================== -->
+<div class="rodape">
+    <a class="rodape-logo" href="#topo">
+        <img src="logo_odonto-1024x258.png" alt="Odonto Implantes - voltar ao topo">
+    </a>
+
+    <a class="rodape-subir" href="#topo" aria-label="Voltar ao topo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+    </a>
+
+    <div class="rodape-direitos">&copy; 2026 Odonto Implantes. Todos os direitos reservados.</div>
+</div>
+
+
+<!-- =====================================================================
+     BOTÃO FLUTUANTE DO WHATSAPP
+     O que é: botão verde que fica fixo no canto da tela, em todas as seções.
+     ===================================================================== -->
+<!-- WhatsApp: mensagem pré-escrita em data-mensagem (script.js, parte 12) -->
+<a class="whatsapp-flutuante" href="https://wa.me/5547996236944" data-mensagem="gostaria de mais informações sobre os tratamentos." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+</a>
+
+
+<!-- Arquivo com tudo o que se mexe no site (precisa ficar por último) -->
+<script src="script.js"></script>
+
+</body>
+</html>

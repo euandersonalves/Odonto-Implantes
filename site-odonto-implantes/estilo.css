@@ -1,0 +1,2098 @@
+/* =====================================================================
+   ESTILO.CSS  -  Site da Odonto Implantes
+   =====================================================================
+
+   O QUE É ESTE ARQUIVO?
+   Aqui fica TODA a aparência do site: cores, tamanhos, espaços, fontes.
+   O HTML (index.html) diz "o que existe" e este arquivo diz "como fica".
+
+   COMO ESTÁ ORGANIZADO?
+   Uma parte para cada seção do site, na mesma ordem em que elas
+   aparecem na página. Dentro de cada parte vem primeiro o estilo do
+   CELULAR (que é o padrão) e logo abaixo os ajustes para telas maiores.
+
+   TELAS (os "@media" que você vai ver):
+     - sem @media ................ celular (padrão)
+     - @media (min-width: 768px) .. tablet e telas maiores
+     - @media (min-width: 1100px) . computador
+
+   ÍNDICE (use Ctrl+F e procure pelo número):
+     1. CONFIGURAÇÕES GERAIS (cores, fonte, tamanhos)
+     2. PEÇAS QUE SE REPETEM (botões, títulos)
+     3. TOPO (barra com a logo)
+     4. INÍCIO (foto da equipe)
+     5. IMPLANTE TOTAL (dente 3D)
+     6. SERVIÇOS
+     7. RESULTADOS (antes e depois)
+     8. AMPLIAÇÃO (janela que abre ao clicar no antes e depois)
+     9. DIFERENCIAIS (por que escolher)
+    10. DEPOIMENTOS
+    11. RESPONSÁVEL TÉCNICA
+    12. LOCALIZAÇÃO (mapa)
+    13. PERGUNTAS FREQUENTES
+    14. RODAPÉ
+    15. BOTÃO FLUTUANTE DO WHATSAPP
+    16. ANIMAÇÕES (aparecer ao rolar, brilho dos botões, etc.)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. CONFIGURAÇÕES GERAIS
+   ===================================================================== */
+
+/* "Variáveis" do CSS: guardam valores que usamos em vários lugares.
+   Se quiser mudar a cor dourada do site inteiro, mude só aqui. */
+:root {
+    --cor-azul: #1f2d3f;            /* azul escuro (topo, botões, rodapé) */
+    --cor-dourado: #b08d4f;         /* dourado dos títulos */
+    --cor-dourado-fundo: #a6844a;   /* dourado usado como cor de fundo */
+    --altura-topo: 76px;            /* altura da barra do topo */
+    --largura-conteudo: 640px;      /* largura máxima do conteúdo das seções */
+}
+
+/* Faz com que "largura" inclua borda e espaço interno (fica mais fácil de calcular).
+   Também zera as margens que o navegador coloca sozinho. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;   /* impede o celular de aumentar a letra sozinho */
+    scroll-behavior: smooth;          /* rolagem suave ao clicar em links da página */
+    overflow-x: clip;                 /* impede a página de "andar" para os lados */
+}
+
+body {
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+/* Botões e campos usam a mesma fonte do resto do site */
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* Todas as seções usam essa classe: evita que algo "vaze" para os lados */
+.secao {
+    overflow-x: clip;
+}
+
+/* Telas maiores: aumentamos o tamanho base da letra (tudo em "rem" cresce junto)
+   e deixamos o conteúdo mais largo. */
+@media (min-width: 768px) {
+    :root {
+        --altura-topo: 88px;
+        --largura-conteudo: 880px;
+    }
+    html {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 1100px) {
+    :root {
+        --altura-topo: 96px;
+        --largura-conteudo: 1080px;
+    }
+    html {
+        font-size: 20px;
+    }
+}
+
+
+/* =====================================================================
+   2. PEÇAS QUE SE REPETEM
+   ===================================================================== */
+
+/* ---- Título das seções (serviços, resultados, depoimentos...) ----
+   Cada seção ainda define o tamanho da letra do seu próprio título. */
+.titulo-secao {
+    text-align: center;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--cor-dourado);
+}
+
+/* ---- Botão azul (usado no início e na localização) ---- */
+.botao {
+    display: inline-block;
+    background: var(--cor-azul);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+    padding: 11px 12px;
+    border-radius: 8px;
+}
+
+/* ---- Botão preto com ícone do WhatsApp (seção do implante) ---- */
+.botao-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: .66rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    padding: 10px 9px;
+    border-radius: 6px;
+}
+
+.botao-whatsapp svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+}
+
+/* Contorno que aparece quando alguém navega usando o teclado (Tab) */
+.botao:focus-visible,
+.botao-whatsapp:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 2px;
+}
+
+/* Marca-texto: usado em "Laboratório próprio" e "até 48x" */
+.destaque-azul {
+    background: var(--cor-azul);
+    padding: 1px 4px;
+    /* ⚠️ PARTE AVANÇADA: faz o fundo azul repetir certinho quando o texto quebra de linha */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Em telas maiores os botões ficam maiores */
+@media (min-width: 768px) {
+    .botao {
+        padding: 14px 26px;
+        font-size: .86rem;
+    }
+    .botao-whatsapp {
+        padding: 14px 22px;
+        font-size: .82rem;
+        gap: 8px;
+    }
+    .botao-whatsapp svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+/* =====================================================================
+   3. TOPO  (barra azul com a logo no centro)
+   ===================================================================== */
+
+.topo {
+    position: sticky;              /* fica grudada no topo quando a página rola */
+    top: 0;
+    z-index: 10;                   /* fica por cima do resto */
+    height: var(--altura-topo);
+    padding-top: env(safe-area-inset-top, 0px);   /* espaço para o "notch" dos iPhones */
+    background: var(--cor-azul);
+    display: flex;                 /* flex = coloca os itens em linha e permite centralizar */
+    align-items: center;           /* centraliza na vertical */
+    justify-content: center;       /* centraliza na horizontal */
+    border-bottom: 1px solid rgba(176, 141, 79, .35);
+    transition: box-shadow .3s ease;
+}
+
+/* O JavaScript coloca a classe "rolou" quando a pessoa começa a rolar a página */
+.topo.rolou {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+.topo-link {
+    display: block;
+    line-height: 0;
+}
+
+.topo-logo {
+    height: 44px;
+    width: auto;
+    max-width: 80vw;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.topo.rolou .topo-logo {
+    transform: scale(.9);          /* a logo diminui um pouquinho ao rolar */
+}
+
+/* Linha dourada no fim da barra que mostra quanto da página já foi lida */
+.barra-progresso {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    pointer-events: none;          /* o clique "atravessa" a barra */
+}
+
+.barra-progresso-preenchimento {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #8f703a, #e6c98a, #b08d4f);
+    transform-origin: left;
+    transform: scaleX(0);          /* o JavaScript muda de 0 até 1 conforme a rolagem */
+}
+
+@media (min-width: 768px) {
+    .topo-logo {
+        height: 64px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .topo-logo {
+        height: 72px;
+    }
+}
+
+
+/* =====================================================================
+   4. INÍCIO  (texto e botão de um lado, foto da equipe do outro)
+   ===================================================================== */
+
+.inicio {
+    background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+    padding: 26px 16px 30px;
+}
+
+/* "grid" divide o espaço em colunas. Aqui: 2 colunas (texto | foto) */
+.inicio-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: 8px;
+    align-items: center;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;                /* "auto" nas laterais = centraliza o bloco */
+}
+
+.inicio-texto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;        /* itens um embaixo do outro */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.inicio-bemvindo {
+    font-size: .9rem;
+    font-weight: 700;
+    color: #111111;
+}
+
+.inicio-titulo {
+    font-size: clamp(.98rem, 5.2vw, 1.5rem);   /* clamp = tamanho que cresce com a tela, com mínimo e máximo */
+    line-height: 1.12;
+    font-weight: 800;
+    color: var(--cor-dourado);
+    overflow-wrap: break-word;
+}
+
+.inicio-texto .botao {
+    font-size: .68rem;
+    padding: 10px 11px;
+    margin-top: 2px;
+}
+
+.inicio-foto {
+    min-width: 0;
+}
+
+.inicio-foto img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .inicio {
+        padding: 56px 32px 64px;
+    }
+    .inicio-conteudo {
+        grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+        max-width: 980px;
+        gap: 28px;
+    }
+    .inicio-texto {
+        gap: 22px;
+    }
+    .inicio-bemvindo {
+        font-size: 1.1rem;
+    }
+    .inicio-titulo {
+        font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+    }
+    .inicio-texto .botao {
+        font-size: .86rem;
+        padding: 14px 26px;
+        margin-top: 0;
+    }
+}
+
+@media (min-width: 1100px) {
+    .inicio-conteudo {
+        grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);   /* foto bem maior no computador */
+        max-width: 1280px;
+        gap: 40px;
+    }
+    .inicio-titulo {
+        font-size: 2.1rem;
+    }
+}
+
+
+/* =====================================================================
+   5. IMPLANTE TOTAL  (textos de um lado e o dente 3D do outro)
+   ===================================================================== */
+
+.implante {
+    background: var(--cor-azul);
+    padding: 36px 22px;
+    overflow: hidden;
+}
+
+.implante-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;          /* as duas colunas ficam com a mesma altura */
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.implante-texto {
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;   /* espalha: um em cima, outro no meio, outro embaixo */
+    align-items: center;
+    gap: 8px;
+}
+
+.implante-subtitulo {
+    font-size: clamp(.95rem, 4.6vw, 1.5rem);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.implante-titulo {
+    font-size: clamp(1.7rem, 9vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;           /* não deixa "em 72h!" quebrar de linha */
+    color: #ffffff;
+}
+
+.destaque-dourado {
+    color: var(--cor-dourado);
+}
+
+/* ---- Dente 3D ----
+   A "area" é a caixa em volta do dente. É nela que o JavaScript
+   escuta o arrastar do dedo / o movimento do mouse. */
+.dente-area {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    perspective: 900px;            /* dá a sensação de profundidade (3D) */
+    touch-action: pan-y;           /* o dedo na vertical continua rolando a página */
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dente-area.arrastando {
+    cursor: grabbing;
+}
+
+/* Brilho dourado que pulsa atrás do dente */
+.dente-area::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(176, 141, 79, .38), transparent 65%);
+    filter: blur(10px);
+    animation: brilho-dente 4s ease-in-out infinite alternate;
+}
+
+.dente-imagem {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* As variáveis --giro-x, --giro-y, --brilho e --sombra-x são mudadas pelo JavaScript
+       enquanto a pessoa mexe no dente. */
+    transform: rotateX(var(--giro-x, 0deg)) rotateY(var(--giro-y, 0deg));
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .8s ease;
+    filter: brightness(var(--brilho, 1)) drop-shadow(var(--sombra-x, 6px) 14px 12px rgba(0, 0, 0, .45));
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* Enquanto arrasta, tira a suavidade para o dente seguir o dedo na hora */
+.dente-area.arrastando .dente-imagem {
+    transition: none;
+}
+
+/* Antes de alguém mexer, o dente balança sozinho (chama atenção) */
+.dente-area:not(.mexeu) .dente-imagem {
+    animation: balancar-dente 5s ease-in-out infinite;
+}
+
+@keyframes balancar-dente {
+    0%, 100% { transform: rotateX(3deg) rotateY(-10deg); }
+    50%      { transform: rotateX(-3deg) rotateY(10deg); }
+}
+
+@keyframes brilho-dente {
+    from { opacity: .45; transform: scale(.92); }
+    to   { opacity: 1;   transform: scale(1.08); }
+}
+
+@media (min-width: 768px) {
+    .implante {
+        padding: 40px 32px;
+    }
+    .implante-conteudo {
+        gap: 36px;
+    }
+    .implante-texto {
+        justify-content: center;
+        gap: 22px;
+    }
+    .implante-subtitulo {
+        font-size: 1.5rem;
+    }
+    .implante-titulo {
+        font-size: clamp(1.7rem, 4vw, 2.6rem);
+    }
+    .dente-area {
+        max-width: 330px;          /* dente menor para a seção não ficar muito alta */
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1100px) {
+    .implante {
+        padding: 44px 32px;
+    }
+    .implante-conteudo {
+        gap: 56px;
+    }
+    .dente-area {
+        max-width: 360px;
+    }
+}
+
+
+/* =====================================================================
+   6. SERVIÇOS  (cartões azuis com ícone e nome)
+   ===================================================================== */
+
+.servicos {
+    background: #f0f0f0;
+    padding: 40px 22px 44px;
+}
+
+.servicos .titulo-secao {
+    font-size: clamp(1.35rem, 7vw, 2.2rem);
+    line-height: normal;
+    margin-bottom: 24px;
+}
+
+.servicos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));   /* 3 colunas iguais */
+    gap: 8px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.servico-card {
+    background: var(--cor-azul);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 14px 4px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    text-align: center;
+    font-size: .68rem;
+    line-height: 1.2;
+    min-height: 106px;
+}
+
+/* O 7º cartão fica sozinho na última linha: colocamos ele na coluna do meio */
+.servico-card:nth-child(7) {
+    grid-column: 2;
+}
+
+/* Cartões com data-mensagem abrem o WhatsApp ao tocar (veja script.js, parte 12) */
+.servico-card[data-mensagem] {
+    cursor: pointer;
+}
+
+.servico-card img {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    object-fit: contain;
+    display: block;
+}
+
+/* Ícone desenhado em SVG (usado só na Harmonização Facial) */
+.servico-card svg {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+    .servicos {
+        padding: 64px 32px 72px;
+    }
+    .servicos .titulo-secao {
+        margin-bottom: 36px;
+    }
+    /* No computador, os cartões ficam em 4 por linha e os que sobram ficam centralizados */
+    .servicos-lista {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+    .servico-card {
+        flex: 0 0 calc((100% - 48px) / 4);   /* 4 por linha, descontando os espaços */
+        min-height: 130px;
+        padding: 24px 8px 18px;
+        font-size: .88rem;
+        gap: 14px;
+        border-radius: 10px;
+    }
+    .servico-card:nth-child(7) {
+        grid-column: auto;
+    }
+    .servico-card img,
+    .servico-card svg {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .servicos {
+        padding: 84px 32px 92px;
+    }
+    .servicos-lista {
+        gap: 20px;
+    }
+    .servico-card {
+        flex-basis: calc((100% - 60px) / 4);
+        min-height: 140px;
+    }
+}
+
+
+/* =====================================================================
+   7. RESULTADOS  (miniaturas do antes e depois)
+   ===================================================================== */
+
+/* ⚠️ PARTE AVANÇADA: "@property" avisa ao navegador que --posicao é uma porcentagem.
+   Sem isso a animação "espiar" (o traço se mexendo sozinho) não funcionaria. */
+@property --posicao {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+}
+
+.resultados {
+    background: #ffffff;
+    padding: 40px 18px 48px;
+}
+
+.resultados .titulo-secao {
+    font-size: clamp(1.25rem, 6.4vw, 2.1rem);
+}
+
+.resultados-dica {
+    text-align: center;
+    font-size: .8rem;
+    color: #777777;
+    margin: 8px 0 22px;
+}
+
+.resultados-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+/* Cada miniatura é um botão com duas fotos empilhadas:
+   a do "depois" embaixo e a do "antes" em cima, cortada até a posição do traço. */
+.resultado-miniatura {
+    --posicao: 50%;                /* posição do traço (0% = esquerda, 100% = direita) */
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #dddddd;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.resultado-miniatura:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 2px;
+}
+
+.resultado-miniatura img {
+    position: absolute;
+    inset: 0;                      /* inset: 0 = cola nos 4 cantos */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* A foto do "antes" só aparece do lado esquerdo do traço */
+.resultado-miniatura .foto-antes {
+    clip-path: inset(0 calc(100% - var(--posicao)) 0 0);
+}
+
+/* O traço branco vertical */
+.resultado-miniatura::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--posicao);
+    width: 2px;
+    margin-left: -1px;
+    background: #ffffff;
+}
+
+/* A bolinha no meio do traço */
+.resultado-bolinha {
+    position: absolute;
+    top: 50%;
+    left: var(--posicao);
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .3);
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .resultados {
+        padding: 64px 32px 72px;
+    }
+    .resultados .titulo-secao {
+        margin-bottom: 36px;
+    }
+    .resultados-dica {
+        font-size: .9rem;
+        margin-bottom: 30px;
+    }
+    .resultados-lista {
+        gap: 20px;
+    }
+    .resultado-miniatura {
+        aspect-ratio: 4 / 3.4;     /* mais "deitada" no computador */
+        border-radius: 14px;
+    }
+    .resultado-bolinha {
+        width: 26px;
+        height: 26px;
+        margin: -13px 0 0 -13px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .resultados {
+        padding: 84px 32px 92px;
+    }
+    .resultados-lista {
+        gap: 28px;
+    }
+}
+
+
+/* =====================================================================
+   8. AMPLIAÇÃO  (janela escura que abre ao clicar numa miniatura)
+   ===================================================================== */
+
+.ampliacao {
+    position: fixed;               /* fixa na tela, por cima de tudo */
+    inset: 0;
+    z-index: 50;
+    display: none;                 /* escondida por padrão */
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(10, 16, 24, .88);
+}
+
+/* O JavaScript coloca a classe "aberta" para mostrar a janela */
+.ampliacao.aberta {
+    display: flex;
+}
+
+.ampliacao-caixa {
+    width: min(100%, 720px);
+}
+
+.ampliacao-fechar {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .15);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ampliacao-fechar:focus-visible,
+.comparador:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+/* O comparador: duas fotos empilhadas + traço que se arrasta */
+.comparador {
+    --posicao: 50%;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 814 / 426;       /* mesma proporção das fotos */
+    border-radius: 10px;
+    overflow: hidden;
+    background: #222222;
+    touch-action: none;            /* aqui o dedo só arrasta o traço, não rola a página */
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+}
+
+.comparador img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.comparador .foto-antes {
+    clip-path: inset(0 calc(100% - var(--posicao)) 0 0);
+}
+
+.comparador-linha {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--posicao);
+    width: 2px;
+    margin-left: -1px;
+    background: #ffffff;
+    pointer-events: none;
+}
+
+.comparador-seta {
+    position: absolute;
+    top: 50%;
+    left: var(--posicao);
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.comparador-seta svg {
+    width: 22px;
+    height: 22px;
+    fill: #ffffff;
+}
+
+.comparador-etiqueta {
+    position: absolute;
+    bottom: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .5);
+    color: #ffffff;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    pointer-events: none;
+}
+
+.etiqueta-esquerda {
+    left: 10px;
+}
+
+.etiqueta-direita {
+    right: 10px;
+}
+
+.ampliacao-ajuda {
+    text-align: center;
+    color: #cfd6df;
+    font-size: .8rem;
+    margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+    .ampliacao-caixa {
+        width: min(100%, 900px);
+    }
+}
+
+
+/* =====================================================================
+   9. DIFERENCIAIS  (por que escolher a Odonto Implantes)
+   ===================================================================== */
+
+.diferenciais {
+    background: var(--cor-dourado-fundo);
+    color: #ffffff;
+    padding: 36px 18px 40px;
+}
+
+.diferenciais .titulo-secao {
+    color: #ffffff;
+    font-size: clamp(1.2rem, 6vw, 2rem);
+    margin-bottom: 22px;
+}
+
+.diferenciais-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 12px;
+    align-items: stretch;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.diferenciais-foto {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.diferenciais-foto img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 109%;                  /* um pouco maior que a caixa para "cortar" a faixa azul da imagem */
+    object-fit: cover;
+    object-position: 38% 50%;
+    display: block;
+}
+
+.diferenciais-texto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.diferenciais-lista {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1;
+}
+
+.diferencial-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.diferencial-item svg {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .3s ease;
+}
+
+.diferencial-texto {
+    font-size: .64rem;
+    font-weight: 700;
+    line-height: 1.3;
+    min-width: 0;
+}
+
+/* Os dois números grandes (+20 e +1.000) */
+.numeros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    text-align: center;
+}
+
+.numero-valor {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.numero-legenda {
+    font-size: .56rem;
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+@media (min-width: 768px) {
+    .diferenciais {
+        padding: 64px 32px 72px;
+    }
+    .diferenciais-conteudo {
+        gap: 36px;
+    }
+    .diferenciais-lista {
+        gap: 18px;
+    }
+    .diferencial-item {
+        gap: 16px;
+    }
+    .diferencial-item svg {
+        width: 44px;
+        height: 44px;
+    }
+    .diferencial-texto {
+        font-size: .88rem;
+    }
+    .numero-valor {
+        font-size: 2rem;
+    }
+    .numero-legenda {
+        font-size: .82rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .diferenciais {
+        padding: 84px 32px 92px;
+    }
+    .diferenciais-conteudo {
+        gap: 56px;
+    }
+}
+
+
+/* =====================================================================
+   10. DEPOIMENTOS  (um cartão por vez, troca sozinho)
+   ===================================================================== */
+
+.depoimentos {
+    background: #ffffff;
+    padding: 40px 18px 44px;
+}
+
+.depoimentos .titulo-secao {
+    font-size: clamp(1.3rem, 6.6vw, 2.1rem);
+    margin-bottom: 18px;
+}
+
+.depoimentos-area {
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+/* A "faixa" tem todos os cartões lado a lado; só um aparece por vez.
+   Para ver o seguinte, a faixa rola para o lado. */
+.depoimentos-faixa {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: flex-start;
+    scroll-snap-type: x mandatory;    /* ao rolar, "encaixa" certinho em um cartão */
+    scrollbar-width: none;            /* esconde a barra de rolagem */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    transition: height .35s ease;     /* a altura muda suavemente de um cartão para outro */
+    margin: 0 -18px;
+}
+
+.depoimentos-faixa::-webkit-scrollbar {
+    display: none;
+}
+
+.depoimento-slide {
+    flex: 0 0 100%;                   /* cada slide ocupa 100% da largura da faixa */
+    scroll-snap-align: start;
+    padding: 10px 18px 30px;
+    display: flex;
+}
+
+.depoimento-cartao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #eadfc9;
+    border-top: 4px solid var(--cor-dourado);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 8px 18px rgba(31, 45, 63, .10);
+}
+
+.depoimento-aspas {
+    width: 28px;
+    height: 28px;
+    fill: var(--cor-dourado);
+    opacity: .85;
+    margin-bottom: 8px;
+}
+
+.depoimento-texto {
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: #222222;
+}
+
+.depoimento-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #efe7d6;
+}
+
+.depoimento-foto {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;               /* 50% = redondo */
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--cor-dourado);
+    flex: none;
+}
+
+.depoimento-nome {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.2;
+}
+
+.depoimento-data {
+    font-size: .78rem;
+    color: #777777;
+    margin-top: 2px;
+}
+
+/* As fotinhos redondas embaixo do cartão: tocar em uma troca o depoimento */
+.depoimentos-perfis {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.perfil-botao {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    opacity: .45;
+    transform: scale(.9);
+    transition: opacity .25s, transform .25s, box-shadow .25s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.perfil-botao img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* O perfil do depoimento que está na tela fica com a classe "ativo" */
+.perfil-botao.ativo {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--cor-dourado);
+}
+
+.perfil-botao:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .depoimentos {
+        padding: 64px 32px 72px;
+    }
+    .depoimentos .titulo-secao {
+        margin-bottom: 36px;
+    }
+    .depoimentos-area {
+        max-width: 760px;
+    }
+    .depoimento-cartao {
+        padding: 26px 28px 22px;
+    }
+    .depoimento-aspas {
+        width: 36px;
+        height: 36px;
+    }
+    .depoimento-texto {
+        font-size: 1.1rem;
+    }
+    .depoimento-foto {
+        width: 56px;
+        height: 56px;
+    }
+    .depoimento-nome {
+        font-size: 1.05rem;
+    }
+    .depoimentos-perfis {
+        gap: 20px;
+    }
+    .perfil-botao {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .depoimentos {
+        padding: 84px 32px 92px;
+    }
+    .depoimentos-area {
+        max-width: 820px;
+    }
+}
+
+
+/* =====================================================================
+   11. RESPONSÁVEL TÉCNICA  (foto de um lado, texto que rola do outro)
+   ===================================================================== */
+
+.responsavel {
+    background: var(--cor-dourado-fundo);
+    color: #ffffff;
+    padding: 40px 22px 48px;
+}
+
+.responsavel-cabecalho {
+    text-align: center;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto 22px;
+}
+
+.responsavel-titulo {
+    font-size: clamp(1.3rem, 6.6vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.responsavel-nome {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.responsavel-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+    gap: 14px;
+    align-items: start;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.responsavel-foto {
+    min-width: 0;
+}
+
+.responsavel-foto img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.responsavel-texto-area {
+    min-width: 0;
+}
+
+/* Caixa do texto: a ALTURA dela é igual à da foto (o JavaScript calcula e
+   guarda em --altura-caixa). O texto que sobra rola por dentro. */
+.responsavel-caixa {
+    position: relative;
+    height: var(--altura-caixa, 180px);
+    padding-right: 12px;              /* espaço para a barrinha de rolagem */
+}
+
+.responsavel-texto {
+    height: 100%;
+    overflow-y: auto;                 /* rola para cima e para baixo */
+    scrollbar-width: none;            /* esconde a barra feia do navegador... */
+    -webkit-overflow-scrolling: touch;
+}
+
+.responsavel-texto::-webkit-scrollbar {
+    display: none;
+}
+
+.responsavel-texto:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.responsavel-paragrafo {
+    font-size: .78rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.responsavel-paragrafo:last-child {
+    margin-bottom: 0;
+}
+
+/* ...e desenhamos a nossa própria barrinha (trilho + marcador) */
+.responsavel-barra {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .28);
+    pointer-events: none;
+}
+
+.responsavel-barra-marcador {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30%;                      /* o JavaScript ajusta altura e posição */
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .responsavel {
+        padding: 64px 32px 72px;
+    }
+    .responsavel-conteudo {
+        gap: 36px;
+    }
+    .responsavel-foto {
+        max-width: 360px;
+    }
+    .responsavel-paragrafo {
+        font-size: .9rem;
+        line-height: 1.65;
+    }
+}
+
+@media (min-width: 1100px) {
+    .responsavel {
+        padding: 84px 32px 92px;
+    }
+    .responsavel-conteudo {
+        gap: 56px;
+    }
+    .responsavel-foto {
+        max-width: 400px;
+    }
+}
+
+
+/* =====================================================================
+   12. LOCALIZAÇÃO  (endereço de um lado, mapa do outro)
+   ===================================================================== */
+
+.localizacao {
+    background: #ffffff;
+    padding: 40px 18px 44px;
+}
+
+.localizacao-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.localizacao-texto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.localizacao-titulo {
+    font-size: clamp(1.05rem, 5.4vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--cor-dourado);
+}
+
+.localizacao-endereco {
+    font-size: .74rem;
+    line-height: 1.5;
+    color: #222222;
+}
+
+.localizacao-endereco a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Quebras de linha do endereço que só existem no celular */
+.quebra-celular {
+    display: inline;
+}
+
+/* A vírgula só aparece no computador (no celular o endereço fica em linhas separadas) */
+.virgula-pc {
+    display: none;
+}
+
+.mapa {
+    position: relative;
+    min-width: 0;
+    min-height: 230px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #e8eaed;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .14);
+}
+
+.mapa iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* O mapa começa "travado" para não atrapalhar a rolagem da página no celular.
+       Ao tocar nele, o JavaScript coloca a classe "ativo" e ele passa a mexer. */
+    pointer-events: none;
+}
+
+.mapa.ativo iframe {
+    pointer-events: auto;
+}
+
+.mapa-abrir {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--cor-azul);
+    font-size: .62rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.mapa-abrir:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 2px;
+}
+
+.mapa-aviso {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(31, 45, 63, .85);
+    color: #ffffff;
+    font-size: .62rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.mapa.ativo .mapa-aviso {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .localizacao {
+        padding: 64px 32px 72px;
+    }
+    .localizacao-conteudo {
+        gap: 36px;
+    }
+    .localizacao-texto {
+        justify-content: center;
+        gap: 22px;
+    }
+    .localizacao-endereco {
+        font-size: .92rem;
+        line-height: 1.6;
+    }
+    .quebra-celular {
+        display: none;
+    }
+    .virgula-pc {
+        display: inline;
+    }
+    .mapa {
+        min-height: 340px;
+        border-radius: 14px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .localizacao {
+        padding: 84px 32px 92px;
+    }
+    .localizacao-conteudo {
+        gap: 56px;
+    }
+    .mapa {
+        min-height: 400px;
+    }
+}
+
+
+/* =====================================================================
+   13. PERGUNTAS FREQUENTES  (perguntas que abrem + foto do lado)
+   ===================================================================== */
+
+.perguntas {
+    background: #f0f0f0;
+    padding: 40px 18px 48px;
+}
+
+.perguntas .titulo-secao {
+    font-size: clamp(1.5rem, 8vw, 2.4rem);
+    line-height: normal;
+    margin-bottom: 20px;
+}
+
+.perguntas-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+/* A lista e a foto SEMPRE têm a mesma altura.
+   O JavaScript calcula o valor e guarda em --altura-perguntas. */
+.perguntas-lista {
+    min-width: 0;
+    height: var(--altura-perguntas, 300px);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--cor-dourado-fundo);
+    background: #fcfcfc;
+}
+
+.pergunta-item {
+    flex: 1 1 0;                      /* todas dividem a altura igualmente */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pergunta-item + .pergunta-item {
+    border-top: 1px solid var(--cor-dourado-fundo);
+}
+
+/* Quando alguma pergunta está aberta, as fechadas ficam só do tamanho do título
+   e a aberta ocupa o espaço que sobrou. */
+.perguntas-lista.tem-aberta .pergunta-item {
+    flex: 0 0 auto;
+}
+
+.perguntas-lista.tem-aberta .pergunta-item.aberta {
+    flex: 1 1 0;
+    justify-content: flex-start;
+}
+
+.pergunta-titulo {
+    width: 100%;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 10px;
+    border: 0;
+    background: transparent;
+    font-size: .74rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--cor-azul);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pergunta-titulo:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: -3px;
+}
+
+/* A setinha (um triângulo feito só com bordas) */
+.pergunta-titulo::after {
+    content: "";
+    flex: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform .25s;
+}
+
+.pergunta-item.aberta .pergunta-titulo {
+    color: var(--cor-dourado-fundo);
+}
+
+.pergunta-item.aberta .pergunta-titulo::after {
+    transform: rotate(180deg);        /* a seta vira para cima */
+}
+
+/* A resposta fica escondida até a pergunta ganhar a classe "aberta" */
+.pergunta-resposta {
+    display: none;
+    position: relative;
+    border-top: 1px solid var(--cor-dourado-fundo);
+}
+
+.pergunta-item.aberta .pergunta-resposta {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* Resposta grande: o texto rola por dentro, com uma barrinha dourada */
+.pergunta-resposta-texto {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px;
+    font-size: .74rem;
+    line-height: 1.5;
+    color: #111111;
+}
+
+.pergunta-resposta-texto::-webkit-scrollbar {
+    display: none;
+}
+
+.pergunta-resposta-texto:focus-visible {
+    outline: 2px solid var(--cor-dourado);
+    outline-offset: -2px;
+}
+
+.pergunta-barra {
+    display: none;                    /* só aparece quando o texto é maior que a caixa */
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    right: 6px;
+    width: 4px;
+    border-radius: 4px;
+    background: rgba(166, 132, 74, .25);
+    pointer-events: none;
+}
+
+.pergunta-barra-marcador {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30%;
+    border-radius: 4px;
+    background: var(--cor-dourado-fundo);
+}
+
+/* "com-rolagem" é colocada pelo JavaScript quando a resposta é longa */
+.pergunta-resposta.com-rolagem .pergunta-barra {
+    display: block;
+}
+
+.pergunta-resposta.com-rolagem .pergunta-resposta-texto {
+    padding-right: 16px;
+}
+
+.perguntas-foto {
+    min-width: 0;
+    height: var(--altura-perguntas, 300px);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 7px 7px 0 #b8892f;    /* sombra dourada "deslocada" da moldura */
+    margin-right: 7px;
+}
+
+.perguntas-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 50%;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .perguntas {
+        padding: 64px 32px 72px;
+    }
+    .perguntas .titulo-secao {
+        margin-bottom: 36px;
+    }
+    .perguntas-conteudo {
+        gap: 36px;
+    }
+    .pergunta-titulo {
+        padding: 16px 14px;
+        font-size: .88rem;
+    }
+    .pergunta-resposta-texto {
+        padding: 14px;
+        font-size: .88rem;
+        line-height: 1.6;
+    }
+    .pergunta-resposta.com-rolagem .pergunta-resposta-texto {
+        padding-right: 20px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .perguntas {
+        padding: 84px 32px 92px;
+    }
+    .perguntas-conteudo {
+        gap: 56px;
+    }
+}
+
+
+/* =====================================================================
+   14. RODAPÉ  (logo + seta para voltar ao topo + direitos)
+   ===================================================================== */
+
+.rodape {
+    background: var(--cor-azul);
+    padding: 44px 22px calc(32px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.rodape-logo {
+    display: block;
+    line-height: 0;
+}
+
+.rodape-logo img {
+    height: 64px;
+    width: auto;
+    max-width: 88vw;
+    display: block;
+}
+
+/* A setinha foi feita pequena de propósito: a logo é a parte mais importante */
+.rodape-subir {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-dourado);
+    border: 1px solid rgba(176, 141, 79, .55);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background-color .2s, transform .2s;
+}
+
+.rodape-subir:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+.rodape-subir svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rodape-direitos {
+    font-size: clamp(.5rem, 2.7vw, .68rem);    /* diminui conforme a tela para caber em uma linha só */
+    color: rgba(255, 255, 255, .6);
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .rodape {
+        padding-top: 56px;
+        padding-bottom: 40px;
+    }
+    .rodape-logo img {
+        height: 84px;
+    }
+    .rodape-subir {
+        width: 34px;
+        height: 34px;
+    }
+    .rodape-subir svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .rodape-logo img {
+        height: 96px;
+    }
+}
+
+
+/* =====================================================================
+   15. BOTÃO FLUTUANTE DO WHATSAPP  (fica fixo no canto da tela)
+   ===================================================================== */
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+    transition: transform .2s ease;
+}
+
+.whatsapp-flutuante svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+/* O anel que "pulsa" em volta do botão */
+.whatsapp-flutuante::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #25d366;
+    opacity: .5;
+    z-index: -1;
+    animation: pulsar-whatsapp 2.4s cubic-bezier(0, 0, .2, 1) infinite;
+}
+
+.whatsapp-flutuante:active {
+    transform: scale(.94);
+}
+
+.whatsapp-flutuante:focus-visible {
+    outline: 3px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+@keyframes pulsar-whatsapp {
+    75%, 100% {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .whatsapp-flutuante {
+        width: 62px;
+        height: 62px;
+        right: 24px;
+        bottom: 24px;
+    }
+    .whatsapp-flutuante svg {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+/* =====================================================================
+   16. ANIMAÇÕES
+   Efeitos que deixam o site "vivo". Se algum efeito te incomodar,
+   é aqui que você apaga ou muda.
+   ===================================================================== */
+
+/* ---- Aparecer ao rolar ----
+   O JavaScript coloca a classe "aparecer" nos blocos (eles ficam invisíveis)
+   e depois coloca "visivel" quando chegam na tela (eles surgem suavemente). */
+.aparecer {
+    opacity: 0;
+    transform: translate3d(var(--deslocar-x, 0px), var(--deslocar-y, 28px), 0);
+    transition: opacity .7s ease var(--atraso, 0ms),
+                transform .8s cubic-bezier(.2, .7, .2, 1) var(--atraso, 0ms);
+}
+
+/* Algumas coisas entram vindo da esquerda, da direita ou com "zoom" */
+.aparecer[data-direcao="esquerda"] {
+    --deslocar-x: -34px;
+    --deslocar-y: 0px;
+}
+
+.aparecer[data-direcao="direita"] {
+    --deslocar-x: 34px;
+    --deslocar-y: 0px;
+}
+
+.aparecer[data-direcao="zoom"] {
+    transform: scale(.92);
+}
+
+.aparecer.visivel {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---- Traço dourado embaixo dos títulos (cresce quando o título aparece) ---- */
+.titulo-com-linha::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 0;
+    margin: 10px auto 0;
+    background: currentColor;
+    border-radius: 3px;
+    opacity: .85;
+    transition: width .7s ease .25s;
+}
+
+.titulo-com-linha.visivel::after {
+    width: 52px;
+}
+
+/* ---- Brilho que passa pelos botões ---- */
+.botao,
+.botao-whatsapp {
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.botao::after,
+.botao-whatsapp::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg);
+    animation: brilho-botao 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes brilho-botao {
+    0%, 55% { left: -60%; }
+    100%    { left: 130%; }
+}
+
+/* ---- Reação ao toque (o botão "afunda" um pouquinho) ---- */
+.botao:active,
+.botao-whatsapp:active {
+    transform: scale(.96);
+}
+
+.servico-card {
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.servico-card img,
+.servico-card svg {
+    transition: transform .3s ease;
+}
+
+.servico-card:active {
+    transform: scale(.97);
+}
+
+.resultado-miniatura {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.resultado-miniatura:active {
+    transform: scale(.98);
+}
+
+/* ---- Bolinha das miniaturas pulsando (mostra que dá para arrastar) ---- */
+.resultado-bolinha {
+    animation: pulsar-bolinha 2.4s ease-in-out infinite;
+}
+
+@keyframes pulsar-bolinha {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); }
+    50%      { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+}
+
+/* ---- O traço "dá uma espiadinha" para os lados quando a miniatura aparece ----
+   (a classe "espiando" é colocada pelo JavaScript) */
+@keyframes espiar {
+    0%   { --posicao: 50%; }
+    30%  { --posicao: 28%; }
+    70%  { --posicao: 72%; }
+    100% { --posicao: 50%; }
+}
+
+.resultado-miniatura.espiando {
+    animation: espiar 1.8s ease-in-out;
+}
+
+/* ---- Efeitos que só funcionam com MOUSE (computador) ----
+   ⚠️ PARTE AVANÇADA: "@media (hover: hover)" quer dizer "só em aparelhos que têm mouse".
+   No celular não existe "passar o mouse", então não faz sentido aplicar. */
+@media (hover: hover) {
+    .botao:hover,
+    .botao-whatsapp:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
+    }
+    .botao:hover {
+        background: #2b3f58;
+    }
+    .servico-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 26px rgba(31, 45, 63, .28);
+        background: #26384e;
+    }
+    .servico-card:hover img,
+    .servico-card:hover svg {
+        transform: scale(1.12);
+    }
+    .resultado-miniatura:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, .25);
+    }
+    .perfil-botao:hover {
+        opacity: .85;
+        transform: scale(1.08);
+    }
+    .pergunta-titulo:hover {
+        background: #f6f1e7;
+    }
+    .rodape-subir:hover {
+        background: rgba(176, 141, 79, .18);
+        transform: translateY(-3px);
+    }
+    .diferencial-item:hover svg {
+        transform: scale(1.12) rotate(-4deg);
+    }
+    .whatsapp-flutuante:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* ---- Pessoas que pedem "menos movimento" no celular/computador ----
+   Respeitamos isso: desligamos animações e deixamos tudo visível. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    .aparecer {
+        opacity: 1;
+        transform: none;
+    }
+}
